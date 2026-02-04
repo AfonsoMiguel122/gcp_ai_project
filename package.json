@@ -1,26 +1,16 @@
 {
-  "name": "gcp_ai_project",
-  "version": "0.1.0",
+  "name": "genai-text-saas",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "next": "16.1.4",
-    "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "dev": "concurrently -n WEB,API -c blue,magenta \"npm:dev:web\" \"npm:dev:api\"",
+    "dev:web": "npm --prefix web run dev",
+    "dev:api": "npm --prefix api run dev",
+    "build": "npm --prefix web run build && npm --prefix api run build",
+    "typecheck": "npm --prefix web run typecheck && npm --prefix api run typecheck",
+    "lint": "npm --prefix web run lint && npm --prefix api run lint"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.1.4",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "concurrently": "^9.1.2"
   }
 }
+
